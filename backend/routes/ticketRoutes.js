@@ -1,0 +1,11 @@
+const router = require("express").Router();
+const controller = require("../controllers/ticketController");
+const { protect, allowRoles } = require("../middleware/auth");
+router.use(protect);
+router.get("/", controller.listTickets);
+router.post("/", allowRoles("customer", "admin"), controller.createTicket);
+router.get("/:id", controller.getTicket);
+router.post("/:id/replies", controller.addReply);
+router.patch("/:id/status", allowRoles("agent", "admin"), controller.updateStatus);
+router.patch("/:id/assign", allowRoles("admin"), controller.assignTicket);
+module.exports = router;
