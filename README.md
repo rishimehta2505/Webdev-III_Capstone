@@ -42,6 +42,13 @@ npm run dev
 ```
 Open the URL printed by Vite (normally http://localhost:5173).
 
+During development, Vite proxies `/api` and `/socket.io` to the backend at
+`http://localhost:5000`, so HTTP requests and live ticket replies use the same
+connection without extra frontend configuration. For a separately hosted
+frontend, set `VITE_API_URL` to the backend API URL (for example,
+`https://api.example.com/api`) and `VITE_SOCKET_URL` to the backend origin
+(for example, `https://api.example.com`) in `frontend/.env`, then restart Vite.
+
 ## 3. Create the first admin
 Register a normal account in the app. To make it an admin, connect to your MongoDB database and update that user's `role` field to `admin` in the `users` collection. Do not expose this ability in public registration.
 

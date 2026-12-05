@@ -155,7 +155,7 @@ function TicketDetail() {
   const [ticket,setTicket]=useState(null); const [replies,setReplies]=useState([]);
   const [message,setMessage]=useState(""); const [error,setError]=useState(""); const [busy,setBusy]=useState(false);
   const load=()=>api.get(`/tickets/${id}`).then(({data})=>{setTicket(data.ticket);setReplies(data.replies);}).catch(err=>setError(err.response?.data?.message||"Could not load ticket."));
-  useEffect(()=>{load();const socket=io(import.meta.env.VITE_SOCKET_URL||"http://localhost:5000");socket.emit("join-ticket",id);socket.on("new-reply",()=>load());return()=>socket.disconnect();},[id]);
+  useEffect(()=>{load();const socket=io(import.meta.env.VITE_SOCKET_URL||window.location.origin);socket.emit("join-ticket",id);socket.on("new-reply",()=>load());return()=>socket.disconnect();},[id]);
   const send=async e=>{e.preventDefault();if(!message.trim())return;setBusy(true);try{await api.post(`/tickets/${id}/replies`,{message});setMessage("");await load();}catch(err){setError(err.response?.data?.message||"Reply could not be sent.");}finally{setBusy(false);}};
   const updateStatus=async status=>{try{await api.patch(`/tickets/${id}/status`,{status});await load();}catch(err){setError(err.response?.data?.message||"Status could not be updated.");}};
   if(error&&!ticket)return <Shell><div className="alert">{error}</div><Link to="/tickets" className="text-link">Back to tickets</Link></Shell>;
